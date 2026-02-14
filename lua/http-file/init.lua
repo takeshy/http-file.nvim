@@ -21,6 +21,8 @@ function M.setup(opts)
         vim.notify("GET failed: " .. url, vim.log.levels.ERROR)
         return
       end
+      vim.bo[ev.buf].swapfile = false
+      vim.bo[ev.buf].undofile = false
       vim.api.nvim_buf_set_lines(ev.buf, 0, -1, false, result)
       vim.bo[ev.buf].modified = false
       vim.b[ev.buf].http_url = url
