@@ -42,6 +42,23 @@ Edit remote files over HTTP/HTTPS in Neovim.
 :w                                " PUT buffer contents back
 ```
 
+### URLs containing `%`
+
+Neovim's `:edit` command treats `%` as a special character (current filename).
+URLs with percent-encoded characters (e.g. `%20`, `%E6%8E%A8`) will fail with `:e`.
+
+Use `:HttpEdit` instead:
+
+```vim
+:HttpEdit https://example.com/hello%20world.md
+```
+
+You can also call it from Lua:
+
+```lua
+require("http-file").open("https://example.com/hello%20world.md")
+```
+
 ## License
 
 MIT

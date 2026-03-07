@@ -4,6 +4,10 @@ M.config = {
   disable_netrw = true,
 }
 
+function M.open(url)
+  vim.cmd("edit " .. vim.fn.fnameescape(url))
+end
+
 function M.setup(opts)
   M.config = vim.tbl_deep_extend("force", M.config, opts or {})
 
@@ -60,6 +64,10 @@ function M.setup(opts)
       end
     end,
   })
+
+  vim.api.nvim_create_user_command("HttpEdit", function(opts)
+    M.open(opts.args)
+  end, { nargs = 1 })
 end
 
 return M
